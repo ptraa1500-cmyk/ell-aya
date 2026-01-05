@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ell & aya 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Quicksand', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffd1e8, #fff1f7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* loading screen */
+#loading {
+  position: fixed;
+  inset: 0;
+  background: #ffd1e8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.loader-heart {
+  font-size: 50px;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+.card {
+  background: white;
+  width: 90%;
+  max-width: 420px;
+  border-radius: 28px;
+  padding: 26px 22px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.18);
+  text-align: center;
+  animation: fadeUp 1.2s ease;
+}
+
+@keyframes fadeUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.names {
+  margin-top: 6px;
+  font-size: 15px;
+  color: #ff5fa2;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #777;
+  margin: 10px 0 16px;
+}
+
+.text {
+  font-size: 14px;
+  line-height: 1.75;
+  text-align: left;
+  color: #333;
+}
+
+button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ff7bbf, #ff4f9a);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.footer {
+  margin-top: 14px;
+  font-size: 12px;
+  color: #888;
+}
+
+.heart-fall {
+  position: absolute;
+  font-size: 18px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  from { transform: translateY(-50px); opacity: 1; }
+  to { transform: translateY(100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading">
+  <div class="loader-heart">🤍</div>
+  <p>loading love...</p>
+</div>
+
+<div class="card">
+  <div class="title">3 months with u</div>
+  <div class="names">ell & aya</div>
+  <div class="subtitle">still choosing u every single day</div>
+
+  <div class="text">
+    3 months already passed n it honestly feels crazy how fast time moves when im with u every day feels different but also the same in the best way possible n i still find myself smiling randomly just thinking about u about us about everything we been through together im really proud of u like genuinely proud of who u are how u think how u handle things n how u stay even when it’s not easy being with u makes me feel calm n excited at the same time u make me feel safe without even trying n that means everything to me im happy with u in a way i cant really explain its not loud happiness its not just laughing its that deep feeling in my chest that tells me im exactly where i need to be u make ordinary days feel special n bad days feel lighter just by being there i love how u slowly became my comfort my habit my favorite part of the day talking to u laughing with u even arguing with u feels worth it because its still u n i never once felt like this relationship was a mistake i dont regret a single second not one late reply not one misunderstanding not one overthinking moment because all of it shaped us made us closer made us stronger i choose u every day n i would do it again without thinking twice these 3 months showed me what it feels like to love without fear n to be loved without conditions n that’s something i’ll always be grateful for im proud of us proud of what we have n excited for everything thats still ahead as long as it’s with u i’m happy i’m thankful n i have zero regrets loving u staying with u n building this relationship together
+  </div>
+
+  <button onclick="startLove()">tap if u feel this too 🤍</button>
+
+  <div class="footer">
+    ell loves aya more than yesterday
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/LANY/Malibu_Nights/Out_of_My_League.mp3">
+</audio>
+
+<script>
+setTimeout(() => {
+  document.getElementById("loading").style.display = "none";
+}, 2000);
+
+function startLove() {
+  document.getElementById("music").play();
+
+  for(let i=0;i<25;i++){
+    const heart = document.createElement("div");
+    heart.className = "heart-fall";
+    heart.innerHTML = "🤍";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (3 + Math.random()*3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+  }
+}
+</script>
+
+</body>
+</html>
